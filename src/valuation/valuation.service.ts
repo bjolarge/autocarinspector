@@ -90,22 +90,18 @@ export class ValuationService {
     }
   }
 
-  // Save valuation result into DB
+  // Add valuation to sqlite
   async createValuationFromRapidApi(vin: string) {
-    // 1️⃣ Check if vehicle exists
     const vehicle = await this.vehicleService.findByVin(vin);
     if (!vehicle) {
       throw new BadRequestException(`Vehicle with VIN ${vin} not found in database`);
     }
 
-    // 2️⃣ Fetch external valuation
     const valuationData = await this.getValuationFromRapidApi(vin);
 
-    // Example fields from the API — adjust to actual RapidAPI response structure
     const estimatedValue =
       valuationData?.price || valuationData?.estimated_value || 0;
 
-    // 3️⃣ Save valuation
     const valuation = this.valuationRepo.create({
       estimatedValue,
       source: 'RapidAPI',
@@ -115,7 +111,6 @@ export class ValuationService {
     return this.valuationRepo.save(valuation);
   }
 
-  // Optional: fallback for simulated valuations
   async simulateValuation(vin: string, year?: number, mileage?: number) {
     const vehicle = (await this.vehicleService.findByVin(vin)) || null;
     const baseYear = year ?? vehicle?.year ?? new Date().getFullYear();

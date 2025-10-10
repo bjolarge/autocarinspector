@@ -14,11 +14,9 @@ const vehicle = this.repo.create(dto as any);
 return this.repo.save(vehicle);
 }
 
-
 async findAll() {
 return this.repo.find({ relations: ['valuations', 'loanApplications'] });
 }
-
 
 async findById(id: number) {
 const v = await this.repo.findOne({ where: { id }, relations: ['valuations', 'loanApplications'] });
@@ -32,6 +30,5 @@ return v;
       relations: ['valuations', 'loanApplications'],
     });
   }
-
 
 }

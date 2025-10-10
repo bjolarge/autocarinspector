@@ -16,6 +16,8 @@ async function bootstrap() {
        }
      })
    );
+   
+   app.useLogger(['error', 'warn', 'debug', 'verbose', 'log']);
 
    //swagger documentation
      const config = new DocumentBuilder()

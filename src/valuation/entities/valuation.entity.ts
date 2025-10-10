@@ -11,10 +11,8 @@ id: number;
 @ManyToOne(() => Vehicle, (v) => v.valuations, { onDelete: 'CASCADE' })
 vehicle: Vehicle;
 
-
 @Column('float')
 estimatedValue: number;
-
 
 @Column({ nullable: true })
 // Autochek asked me to use rapidapi for my vn source
