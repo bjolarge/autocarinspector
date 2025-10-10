@@ -19,7 +19,6 @@ return this.valuationService.simulateValuation(dto.vin, dto.year, dto.mileage);
 
 @Get(':id')
 getOne(@Param('id') id: number) {
-// simplified for demo
 return { id };
 }
 }
